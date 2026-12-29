@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>시하기획 홈 시안 A·B 비교</title>
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/fonts/Pretendard-Regular.otf") format("opentype"); font-display: swap; }
+  @font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.otf") format("opentype"); font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif; background: #e9e9ec; color: #16181d; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 20px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #d4d5da; font-size: 14px; flex-wrap: wrap; }
+  .bar strong { font-weight: 600; font-size: 15px; }
+  .bar .group { display: flex; gap: 6px; align-items: center; }
+  .bar button { font: inherit; padding: 6px 12px; border: 1px solid #b9bbc3; background: #fff; border-radius: 6px; cursor: pointer; color: inherit; }
+  .bar button[aria-pressed="true"] { background: #16181d; color: #fff; border-color: #16181d; }
+  .bar button:focus-visible, .col a:focus-visible { outline: 2px solid #2b55d9; outline-offset: 2px; }
+  .cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; min-height: 0; }
+  .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .col h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .col h2 span { font-weight: 400; color: #555a66; }
+  .col a { color: #2b55d9; font-weight: 400; white-space: nowrap; }
+  .frame { flex: 1; position: relative; overflow: hidden; min-height: 0; }
+  .frame.mobile { background: #d9dae0; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; box-shadow: 0 0 0 2px #c9cad1; }
+  body.gray .frame iframe { filter: grayscale(1); }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } .frame { min-height: 70vh; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>시하기획 홈 시안 비교</strong>
+  <div class="group" role="group" aria-label="화면 크기">
+    <button type="button" data-w="1440" aria-pressed="true">데스크톱 1440</button>
+    <button type="button" data-w="390" aria-pressed="false">모바일 390</button>
+  </div>
+  <div class="group">
+    <button type="button" id="gray" aria-pressed="false">흑백으로 보기</button>
+  </div>
+</div>
+<div class="cols">
+  <section class="col">
+    <h2>시안 A <span>검은 바탕, 작업 사진이 화면 가득 (제일기획 결)</span> <a href="mockup-a/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
+    <div class="frame"><iframe src="mockup-a/index.html" title="시안 A"></iframe></div>
+  </section>
+  <section class="col">
+    <h2>시안 B <span>흰 바탕, 한 문장과 세 사업 구간 (WPP 결)</span> <a href="mockup-b/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
+    <div class="frame"><iframe src="mockup-b/index.html" title="시안 B"></iframe></div>
+  </section>
+</div>
+<script>
+  let width = 1440;
+  const frames = [...document.querySelectorAll(".frame")];
+  function fit() {
+    frames.forEach(f => {
+      const el = f.querySelector("iframe");
+      const boxW = f.clientWidth, boxH = f.clientHeight;
+      const scale = Math.min(1, boxW / width);
+      el.style.width = width + "px";
+      // 실제 화면 비율로 보이게 높이를 제한한다 (노트북 1440×900, 휴대폰 390×844)
+      const maxH = width < 800 ? 844 : 900;
+      el.style.height = Math.min(boxH / scale, maxH) + "px";
+      el.style.transform = "scale(" + scale + ")";
+      el.style.left = Math.max(0, (boxW - width * scale) / 2) + "px";
+      f.classList.toggle("mobile", width < 800);
+    });
+  }
+  document.querySelectorAll("button[data-w]").forEach(b => b.addEventListener("click", () => {
+    width = +b.dataset.w;
+    document.querySelectorAll("button[data-w]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    fit();
+  }));
+  const gray = document.getElementById("gray");
+  gray.addEventListener("click", () => {
+    const on = document.body.classList.toggle("gray");
+    gray.setAttribute("aria-pressed", String(on));
+  });
+  addEventListener("resize", fit);
+  fit();
+</script>
+</body>
+</html>

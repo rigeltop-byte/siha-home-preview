@@ -26,7 +26,13 @@
   .frame.mobile { background: #d9dae0; }
   .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; box-shadow: 0 0 0 2px #c9cad1; }
   body.gray .frame iframe { filter: grayscale(1); }
-  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } .frame { min-height: 70vh; } }
+  @media (max-width: 800px) {
+    .cols { grid-template-columns: 1fr; gap: 28px; }
+    .frame { min-height: 70vh; }
+    .col h2 { flex-wrap: wrap; }
+    .col h2 span { flex: 1 1 60%; }
+    .col a { flex: 1 1 100%; text-align: center; padding: 12px; border: 1px solid #2b55d9; border-radius: 8px; background: #fff; font-weight: 600; text-decoration: none; }
+  }
 </style>
 </head>
 <body>
@@ -51,7 +57,9 @@
   </section>
 </div>
 <script>
-  let width = 1440;
+  // 휴대전화처럼 좁은 화면에서는 모바일 보기로 시작한다
+  let width = innerWidth < 800 ? 390 : 1440;
+  document.querySelectorAll("button[data-w]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.w === width)));
   const frames = [...document.querySelectorAll(".frame")];
   function fit() {
     frames.forEach(f => {

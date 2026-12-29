@@ -1,0 +1,231 @@
+@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(../assets/fonts/Pretendard-Regular.otf) format("opentype")}
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(../assets/fonts/Pretendard-Medium.otf) format("opentype")}
+@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(../assets/fonts/Pretendard-SemiBold.otf) format("opentype")}
+@font-face{font-family:Pretendard;font-weight:700;font-display:swap;src:url(../assets/fonts/Pretendard-Bold.otf) format("opentype")}
+
+:root{--bg:#F4F4F6;--face:#fff;--ink:#111;--sub:#5B5F6B;--line:#DCDCE0;--red:#C7000B;
+  --gx:max(72px,calc((100vw - 1600px)/2));--pad:32px;--photo:380px;--bar:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word}
+main:focus{outline:0}
+ul,ol{list-style:none}
+i{font-style:normal}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+table{border-collapse:collapse;width:100%}
+h2{font-size:28px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--face);font-weight:500}
+.skip:focus{top:12px}
+.wrap{padding:96px var(--gx)}
+a:hover i,a:focus-visible i{color:var(--red)}
+
+/* 메뉴 줄 */
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:0 var(--gx);background:var(--bg);border-bottom:1px solid transparent}
+.bar.stuck{background:var(--face);border-color:var(--line)}
+.logo{display:flex;align-items:baseline;gap:8px;padding:8px 0;font-size:20px;font-weight:700;line-height:1.4}
+.logo span{font-size:11px;font-weight:500;color:var(--sub)}
+.gnb,.gnb>ul{display:flex;align-items:center;gap:40px}
+.gnb>ul a,summary{display:block;padding:10px 0;font-weight:500;line-height:24px}
+.gnb>ul a:hover,summary:hover{text-decoration:underline;text-underline-offset:6px}
+.drop{position:relative}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+[open]>summary::after{transform:rotate(225deg);margin-bottom:-1px}
+.family ul{position:absolute;right:0;top:calc(100% + 13px);width:260px;background:var(--face);border:1px solid var(--line)}
+.family li+li{border-top:1px solid var(--line)}
+.family li a{display:flex;justify-content:space-between;padding:12px 20px}
+.mnav{display:none}
+
+/* 설명문 */
+.intro{position:relative;padding:56px var(--gx) 48px}
+h1{font-size:56px;font-weight:700;line-height:1.28;letter-spacing:-.02em}
+h1 span{display:block;text-wrap:balance}
+.intro p{margin-top:16px;font-size:14px;font-weight:500;color:var(--sub)}
+
+/* 사업 세 칸: 줄마다 높이를 같이 쓴다 */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:var(--photo) repeat(5,auto);background:var(--face)}
+.cell{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.cell+.cell{border-left:1px solid var(--line)}
+.cell>:not(figure,.go){margin:0 var(--pad)}
+figure{position:relative;overflow:hidden;height:var(--photo)}
+.pic{display:block;height:100%}
+.pic:focus-visible{outline:0}
+.pic:focus-visible::after{content:"";position:absolute;inset:0;z-index:1;border:4px solid var(--red);box-shadow:inset 0 0 0 3px #fff;pointer-events:none}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);scale:var(--z);transition:transform .4s ease}
+.cell:hover .pic img{transform:scale(1.03)}
+.rec{--x:100%;--y:50%;--z:1}
+.mkt{--x:50%;--y:56%;--z:1}
+.lang{--x:0%;--y:7.5%;--z:1.12}
+figcaption{position:absolute;left:0;bottom:0;padding:5px 12px;font-size:13px;line-height:20px;color:#fff;background:rgb(17 17 17/.62);pointer-events:none}
+.name{padding-top:var(--pad)}
+.name p{font-size:13px;font-weight:500;line-height:20px;color:var(--sub)}
+h3{font-size:32px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.desc{padding-top:14px;text-wrap:balance}
+.facts{padding-top:14px;font-size:14px;font-weight:500;line-height:1.6}
+.facts span{white-space:nowrap}
+.recent{padding:22px 0 28px;font-size:14px;line-height:1.7}
+h4{font-size:13px;font-weight:500;color:var(--sub)}
+.recent b{margin-right:6px;font-weight:500}
+.recent li{color:var(--sub)}
+.recent b{color:var(--ink)}
+.go{display:flex;border-top:1px solid var(--line)}
+.go a{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 var(--pad);font-weight:700;white-space:nowrap}
+.go a+a{border-left:1px solid var(--line)}
+.go a:hover{background:var(--bg)}
+.go a:focus-visible{outline-offset:-4px}
+
+/* 숫자 */
+.nums{padding:0 var(--gx);background:var(--face);border:solid var(--line);border-width:1px 0}
+.nums dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:40px 24px 40px 32px}
+.nums div:first-child{padding-left:0}
+.nums div+div{border-left:1px solid var(--line)}
+.nums dd{font-size:44px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.nums small{margin-left:3px;font-size:22px;letter-spacing:0}
+.nums dt{padding-top:8px;font-size:14px;line-height:1.55;color:var(--sub)}
+
+/* 회사 소개와 연혁 */
+.company{display:grid;grid-template-columns:5fr 7fr;gap:0 72px}
+.about p{max-width:440px;text-wrap:balance}
+.about p+p{margin-top:10px}
+.about h2+p{margin-top:24px}
+.about h3{margin-top:36px;padding-bottom:8px;font-size:13px;font-weight:500;line-height:20px;letter-spacing:0;color:var(--sub)}
+.about h3+ul+h3{margin-top:28px}
+.about li{line-height:1.8}
+.more{display:inline-block;margin-top:28px;font-weight:500;text-decoration:underline;text-underline-offset:6px}
+.history ol{margin-top:12px}
+.history li{display:grid;grid-template-columns:112px 1fr;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.history span{text-wrap:balance}
+.history b{font-size:20px;font-weight:700;line-height:1.5}
+
+/* 고객 표 */
+.clients{background:var(--face);border-top:1px solid var(--line)}
+.clients table{margin-top:28px;table-layout:fixed}
+.clients th,.clients td{padding:15px 16px 15px 0;text-align:left;border-bottom:1px solid var(--line);line-height:1.6}
+.clients thead th{padding:10px 16px 10px 0;font-size:13px;font-weight:500;color:var(--sub);border-color:var(--ink)}
+.clients tbody th{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);vertical-align:middle}
+
+/* 글로벌 */
+.global{display:grid;grid-template-columns:216px 1fr auto;align-items:center;gap:40px;padding-block:48px;border:solid var(--line);border-width:1px 0}
+.global img{width:216px;height:144px;object-fit:cover}
+.tag{font-size:13px;font-weight:500;line-height:20px;color:var(--sub)}
+.global h2{margin:4px 0 8px}
+.global div p{text-wrap:balance}
+.global h2 span{white-space:nowrap}
+.global>a{padding:10px 0;font-size:20px;font-weight:700;white-space:nowrap}
+.global>a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* 문의와 바닥글 */
+.contact{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;gap:0 72px;background:var(--face)}
+.contact ul{grid-area:1/2/span 2/3;border-top:1px solid var(--ink)}
+.contact li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid var(--line)}
+.contact li a:hover{background:var(--bg)}
+.contact b{font-weight:700;white-space:nowrap}
+.contact p{margin-top:20px;text-wrap:balance}
+.inline>span{white-space:nowrap}
+.direct{display:none}
+.contact p a{font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.foot{display:grid;grid-template-columns:5fr 7fr;gap:32px 72px;padding-block:48px 56px;font-size:14px;background:var(--face);border-top:1px solid var(--line)}
+.foot address{display:flex;flex-direction:column;font-style:normal;line-height:1.9}
+.foot b{font-weight:700}
+.foot ul{display:flex;flex-wrap:wrap;gap:4px 28px}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot>p{color:var(--sub)}
+
+/* 설명문 둘째 줄 끝과 40px 넘게 떨어질 때만 오른쪽에 둔다 */
+@media (min-width:1400px){.intro p{position:absolute;right:var(--gx);bottom:60px;margin:0}}
+@media (min-width:1600px){:root{--photo:440px}}
+/* 세 칸이 나란할 때: 칸 너비에 맞춰 원본의 가운데 905px(현수막 제목과 일곱 명)만 보이게 한다 */
+@media (min-width:901px) and (max-width:1999px){.mkt .pic img{width:151.2%;max-width:none;margin-left:-25.6%}}
+@media (max-width:1240px){
+  :root{--gx:40px;--pad:24px;--photo:280px}
+  h1{font-size:44px}
+  h3{font-size:26px}
+  .intro{padding-top:48px;padding-bottom:40px}
+  .go a{font-size:15px}
+  .rec .go a{padding:0 14px 0 var(--pad);letter-spacing:-.02em}
+  .rec .go a+a{padding:0 16px 0 14px}
+  .facts i{display:none}
+  .facts span{display:block}
+  .foot li a,.foot address a{display:inline-block;padding-block:3px}
+  .nums div{padding-left:24px;padding-right:16px}
+  .nums dd{font-size:40px}
+  .company,.contact,.foot{column-gap:48px}
+}
+@media (max-width:1000px){
+  .rec .go a,.rec .go a+a{gap:4px;font-size:14px}
+  .rec .go a{padding-right:10px}
+  .rec .go a+a{padding:0 12px 0 10px}
+}
+@media (max-width:900px){
+  :root{--gx:32px;--pad:32px;--photo:320px}
+  .wrap{padding-block:72px}
+  h1{font-size:36px}
+  .rec .go a,.rec .go a+a{gap:8px;padding:0 var(--pad);font-size:15px;letter-spacing:0}
+  .facts i,.facts span{display:inline}
+  .cells{display:block}
+  .cell{display:block}
+  .cell+.cell{border-left:0;border-top:1px solid var(--line)}
+  .mkt{--y:44%;--z:1}
+  .lang{--y:9%;--z:1}
+  .nums dl{grid-template-columns:1fr 1fr}
+  .nums div{padding:28px 16px 28px 32px}
+  .nums div:nth-child(odd){padding-left:0;border-left:0}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .company,.contact{grid-template-columns:1fr}
+  .history{margin-top:64px}
+  .contact ul{grid-area:auto;margin-top:24px}
+  .contact{grid-template-rows:none}
+  .global{grid-template-columns:168px 1fr;gap:16px 28px;padding-block:40px}
+  .global img{width:168px;height:126px}
+  .global h2{font-size:24px}
+  .global>a{grid-column:2}
+}
+@media (max-width:640px){
+  :root{--gx:20px;--pad:20px;--photo:220px;--bar:60px}
+  .wrap{padding-block:56px}
+  h1{font-size:28px;line-height:1.34}
+  h2{font-size:24px}
+  .intro{padding-top:32px;padding-bottom:32px}
+  .gnb{display:none}
+  .mnav{display:block;position:static}
+  .mnav summary{padding:10px 0 10px 12px}
+  .mnav>nav{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - var(--bar));overflow:auto;padding:8px var(--gx) 28px;background:var(--face);border:solid var(--line);border-width:1px 0}
+  .mnav li a{display:flex;justify-content:space-between;padding:11px 0;line-height:26px;font-weight:500;border-bottom:1px solid var(--line)}
+  .mnav p{margin-top:24px;font-size:13px;font-weight:500;color:var(--sub)}
+  .mkt{--y:41%;--z:1.45}
+  .lang{--y:7%;--z:1.05}
+  .nums div{padding:22px 0 22px 20px}
+  .nums dd{font-size:34px}
+  .nums small{font-size:18px}
+  .history li{grid-template-columns:72px 1fr}
+  .clients table{font-size:14px}
+  .clients th,.clients td,.clients thead th{padding-right:8px}
+  .clients th:first-child{width:22%;padding-right:2px}
+  .clients th:nth-child(2),.clients th:nth-child(3){width:18%}
+  .facts i{display:none}
+  .facts span{display:block}
+  .inline{display:none}
+  .direct{display:block;margin-top:8px}
+  .direct a{display:block;width:fit-content;padding:9px 0;line-height:27px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+  .more{margin-top:20px;padding:9px 0}
+  .foot address a{padding-block:9px}
+  .global{grid-template-columns:1fr}
+  .global>a{grid-column:auto}
+  .contact li a{min-height:60px}
+  .rec .go a,.rec .go a+a{padding:0 14px 0 var(--pad)}
+  .rec .go a+a{padding:0 var(--pad) 0 14px}
+  .foot{grid-template-columns:1fr}
+  .foot ul{display:block}
+  .foot li a{display:block;padding:9px 0;line-height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pic img{transition:none}
+  .cell:hover .pic img{transform:none}
+}

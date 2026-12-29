@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>시하기획 홈 시안 A·B 비교</title>
+<title>시하기획 홈 시안 A·B·C 비교</title>
 <style>
   @font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/fonts/Pretendard-Regular.otf") format("opentype"); font-display: swap; }
   @font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/fonts/Pretendard-SemiBold.otf") format("opentype"); font-display: swap; }
@@ -17,10 +17,10 @@
   .bar button { font: inherit; padding: 6px 12px; border: 1px solid #b9bbc3; background: #fff; border-radius: 6px; cursor: pointer; color: inherit; }
   .bar button[aria-pressed="true"] { background: #16181d; color: #fff; border-color: #16181d; }
   .bar button:focus-visible, .col a:focus-visible { outline: 2px solid #2b55d9; outline-offset: 2px; }
-  .cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; min-height: 0; }
+  .cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px; min-height: 0; }
   .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .col h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .col h2 span { font-weight: 400; color: #555a66; }
+  .col h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .col h2 span { font-weight: 400; color: #555a66; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .col a { color: #2b55d9; font-weight: 400; white-space: nowrap; }
   .frame { flex: 1; position: relative; overflow: hidden; min-height: 0; }
   .frame.mobile { background: #d9dae0; }
@@ -33,7 +33,7 @@
     .col { display: block; }
     .frame { height: 72vh; min-height: 420px; }
     .col h2 { flex-wrap: wrap; }
-    .col h2 span { flex: 1 1 60%; }
+    .col h2 span { flex: 1 1 60%; white-space: normal; }
     .col a { flex: 1 1 100%; text-align: center; padding: 12px; border: 1px solid #2b55d9; border-radius: 8px; background: #fff; font-weight: 600; text-decoration: none; }
   }
 </style>
@@ -51,12 +51,16 @@
 </div>
 <div class="cols">
   <section class="col">
-    <h2>시안 A <span>검은 바탕, 작업 사진이 화면 가득 (제일기획 결)</span> <a href="mockup-a/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
+    <h2>시안 A <span>검은 바탕, 사진 가득 (제일기획 결)</span> <a href="mockup-a/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
     <div class="frame"><iframe src="mockup-a/index.html" title="시안 A"></iframe></div>
   </section>
   <section class="col">
-    <h2>시안 B <span>흰 바탕, 한 문장과 세 사업 구간 (WPP 결)</span> <a href="mockup-b/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
+    <h2>시안 B <span>흰 바탕, 한 문장과 큰 화면 (WPP 결)</span> <a href="mockup-b/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
     <div class="frame"><iframe src="mockup-b/index.html" title="시안 B"></iframe></div>
+  </section>
+  <section class="col">
+    <h2>시안 C <span>밝은 바탕, 사업 세 칸 (카카오·CJ 결)</span> <a href="mockup-c/index.html" target="_blank" rel="noopener">새 창으로 열기 ↗</a></h2>
+    <div class="frame"><iframe src="mockup-c/index.html" title="시안 C"></iframe></div>
   </section>
 </div>
 <script>

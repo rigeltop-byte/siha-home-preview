@@ -1,0 +1,8 @@
+/* make_fonts.py가 만든 파일이다. 손으로 고치지 않는다. 글이 바뀌면 도구를 다시 돌린다. 글꼴은 모두 SIL OFL 1.1 */
+@font-face{font-family:"Siha Web B Head";src:url("../assets/fonts/v2/b/SihaWebBHead-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Siha Web B Head";src:url("../assets/fonts/v2/b/SihaWebBHead-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../assets/fonts/v2/b/InstrumentSerif-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("../assets/fonts/v2/b/InstrumentSerif-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Siha Web B";src:url("../assets/fonts/v2/b/SihaWebB-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Siha Web B";src:url("../assets/fonts/v2/b/SihaWebB-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Siha Web B";src:url("../assets/fonts/v2/b/SihaWebB-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}

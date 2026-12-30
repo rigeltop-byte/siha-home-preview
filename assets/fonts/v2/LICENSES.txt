@@ -1,0 +1,13 @@
+이 폴더의 글꼴은 모두 SIL Open Font License 1.1로 배포된 글꼴에서 화면에 쓰는 글자만 남긴 파일이다.
+라이선스 전문: https://openfontlicense.org/ (같은 글이 ../OFL.txt 에 있다)
+
+Siha Web A  : Wanted Sans (Copyright Wanted Lab) 에서 줄인 파일. 예약 이름 조항 때문에 이름을 바꿨다.
+Siha Web B  : Pretendard (Copyright Kil Hyung-jin) 에서 줄인 파일. 이름을 바꿨다.
+Siha Web C  : SUIT (Copyright SUNN) 에서 줄인 파일. 이름을 바꿨다.
+Siha Web B Head : IBM Plex Sans KR (Copyright IBM Corp.) 에서 줄인 파일. 이름을 바꿨다.
+Instrument Serif  : Copyright The Instrument Serif Project Authors
+Archivo           : Copyright The Archivo Project Authors (Archivo Expanded 는 너비 축을 125로 고정한 파일)
+Geist, Geist Mono : Copyright The Geist Project Authors
+
+글꼴만 따로 팔지 않는다. 파일 안의 저작권·라이선스 기록은 그대로 두었다.
+만든 도구: 로컬 작업 폴더 tools/make_fonts.py

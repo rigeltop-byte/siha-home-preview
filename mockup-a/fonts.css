@@ -1,0 +1,4 @@
+/* make_fonts.py가 만든 파일이다. 손으로 고치지 않는다. 글이 바뀌면 도구를 다시 돌린다. 글꼴은 모두 SIL OFL 1.1 */
+@font-face{font-family:"Siha Web A";src:url("../assets/fonts/v2/a/SihaWebA.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Expanded";src:url("../assets/fonts/v2/a/ArchivoExpanded.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../assets/fonts/v2/a/GeistMono.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}

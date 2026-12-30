@@ -16,3 +16,26 @@ addEventListener('click', e => {
 drops.forEach(d => d.addEventListener('focusout', e => {
   if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
 }));
+
+// 마지막 안내: 올리거나 초점이 간 줄의 사업부 사진을 왼쪽 틀에 보인다
+const shots = document.querySelectorAll('.frame figure');
+document.querySelectorAll('.contact .row').forEach((row, i) => {
+  const show = () => shots.forEach((f, n) => f.classList.toggle('on', n === i));
+  row.addEventListener('mouseenter', show);
+  row.addEventListener('focus', show);
+});
+
+// 화면 아래쪽 묶음만 감춰 두었다가 들어올 때 한 번 올린다. 스크립트가 없으면 처음부터 보인다
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
+    x.target.classList.remove('wait');
+    io.unobserve(x.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('wait');
+    io.observe(el);
+  });
+  addEventListener('beforeprint', () => document.querySelectorAll('.wait').forEach(el => el.classList.remove('wait')));
+}

@@ -79,7 +79,7 @@
     words = list.map((w, i) => {
       const s = document.createElement('span');
       s.textContent = w;
-      if (i) h1.append(' ');
+      if (i) h1.append(list[i - 1] === '브랜드' ? '\u00a0' : ' '); /* '브랜드 언어를'은 줄이 갈리지 않게 */
       h1.append(s);
       return s;
     });
@@ -99,7 +99,8 @@
   const top = $('.bar');
   const family = $('.family');
   const onScroll = () => {
-    const past = scrollY > hero.offsetHeight - top.offsetHeight;
+    /* 첫 화면 아래의 색인 줄이 머리줄 밑으로 지나가기 전에 머리줄에 바탕을 깐다 */
+    const past = scrollY > hero.offsetHeight - top.offsetHeight - 120;
     top.classList.toggle('solid', past);
     top.classList.toggle('moved', !past && scrollY > 24);
     /* 쪽 끝에 닿으면 아래 8% 안에 걸린 묶음도 모두 보인다 */
@@ -117,7 +118,7 @@
       e.target.classList.add('in');
       io.unobserve(e.target);
     }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.head, .intro > *, .grid li, .row, .clients table, .top, .nums, .awards, .contact > *').forEach((el) => {
+    $$('.head, .intro > *, .grid li, .row, .blk, .nums, .awards > *, .contact > *').forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add('rv');
       io.observe(el);
@@ -135,8 +136,18 @@
       c.hidden = f !== 'all' && c.dataset.c !== f;
       c.classList.add('in');
     });
-    const n = cards.filter((c) => !c.hidden).length;
-    grid.classList.toggle('even', f !== 'all');
+    const seen = cards.filter((c) => !c.hidden);
+    const n = seen.length;
+    const even = f !== 'all';
+    /* 셋씩 놓고 남는 수에 맞춰 끝의 둘이나 넷을 반 칸으로 둔다. 두 칸 화면에서 홀수면 첫 카드를 가로로 채운다 */
+    const halves = [0, 4, 2][n % 3];
+    grid.classList.toggle('even', even);
+    grid.classList.toggle('one', even && n === 1);
+    cards.forEach((c) => c.classList.remove('half', 'first'));
+    if (even) {
+      if (halves) seen.slice(-halves).forEach((c) => c.classList.add('half'));
+      if (n % 2) seen[0].classList.add('first');
+    }
     $('.cnt').textContent = `(${String(n).padStart(2, '0')})`;
     $('#work-status').textContent = `${b.textContent} 작업 ${n}건`;
   }));

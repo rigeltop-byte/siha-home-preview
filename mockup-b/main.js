@@ -4,9 +4,9 @@
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* 첫 화면: 세 장면을 7초마다 바꾼다 */
+  /* 첫 화면: 세 장면을 7초마다 바꾼다. 처음 장면은 html에서 is-on이 붙은 것(마케팅)이다 */
   var show = $('#show'), slides = $$('[data-slide]'), idx = $$('[data-go]'), pause = $('#pause');
-  var now = 0, timer = null, playing = !reduce.matches;
+  var now = slides.findIndex(function (s) { return s.classList.contains('is-on'); }), timer = null, playing = !reduce.matches;
 
   function go(n) {
     n = (n + slides.length) % slides.length;
@@ -46,9 +46,9 @@
   var grid = $('#grid'), cards = {}, say = $('#filter-say');
   $$('.card', grid).forEach(function (c) { cards[c.dataset.id] = c; c.hidden = 'more' in c.dataset; });
   var sets = {
-    all: ['taylor', 'sungsim', 'hcard', 'kpbma', 'palace', 'venti', 'ddp', 'kia'],
-    record: ['sungsim', 'kpbma', 'ottogi'],
-    marketing: ['taylor', 'venti', 'cj'],
+    all: ['sds', 'busan', 'hcard', 'cj', 'palace', 'kpbma', 'venti', 'kia'],
+    record: ['busan', 'kpbma', 'kra', 'harvard'],
+    marketing: ['sds', 'venti', 'cj', 'ninetree'],
     language: ['kia', 'genesis', 'hcard'],
     global: ['palace', 'ddp', 'sangsang']
   };
@@ -128,7 +128,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.work__head, .card, .biz__top, .biz__fig, .biz__side, .global__t, .clients .h2, table, .half__t, .proof > div, .end .h2, .doors, .ask').forEach(function (el) {
+    $$('.work__head, .card, .biz__top, .biz__fig, .biz__side, .jobs, .pics, .global__t, .years .h2, .clients .h2, table, .names, .half__t, .proof > div, .end .h2, .doors, .ask').forEach(function (el) {
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); }
     });
   }
